@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minotauro Outlet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0f0f10;
+      --card: #1a1a1d;
+      --border: #2a2a2e;
+      --text: #f0f0f2;
+      --muted: #9a9aa0;
+      --gold: #c9a227;
+      --gold-hover: #e0b83a;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    ul { list-style: none; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* PROMO */
+    .promo {
+      background: var(--gold);
+      color: #0f0f10;
+      text-align: center;
+      padding: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* HEADER */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15,15,16,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      background: var(--gold);
+      color: #0f0f10;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+
+    .logo span { color: var(--muted); font-weight: 500; font-size: 0.9rem; }
+
+    .nav {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .nav a:hover,
+    .nav a.active { color: var(--text); }
+
+    .nav a.active {
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 2px;
+    }
+
+    .cart-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      border-radius: 8px;
+      transition: 0.2s;
+    }
+
+    .cart-btn:hover { background: var(--card); color: var(--text); }
+
+    .cart-count {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: var(--gold);
+      color: #0f0f10;
+      font-size: 0.65rem;
+      font-weight: 700;
+      min-width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-btn {
+      display: none;
+      color: var(--text);
+      font-size: 1.3rem;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span { color: var(--gold); }
+
+    .hero p {
+      color: var(--muted);
+      margin-bottom: 24px;
+      max-width: 420px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #0f0f10;
+    }
+
+    .btn-primary:hover { background: var(--gold-hover); }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      margin-left: 10px;
+    }
+
+    .btn-outline:hover { border-color: var(--muted); }
+
+    .hero-img {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 4/3;
+    }
+
+    .hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* SECTIONS */
+    .section { padding: 56px 0; }
+
+    .section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+    }
+
+    /* CATEGORIES */
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .cat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 16px;
+      text-align: center;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .cat-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .cat-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 12px;
+      background: rgba(201,162,39,0.12);
+      color: var(--gold);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .cat-card h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .cat-card p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* FILTERS */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      transition: 0.2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--gold);
+      color: #0f0f10;
+      border-color: var(--gold);
+    }
+
+    /* PRODUCTS */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .product {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product:hover {
+      border-color: #3a3a40;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+      transform: translateY(-4px);
+    }
+
+    .product-img {
+      position: relative;
+      aspect-ratio: 1;
+      background: #161618;
+      overflow: hidden;
+    }
+
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+
+    .product:hover .product-img img {
+      transform: scale(1.05);
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--gold);
+      color: #0f0f10;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .product-body {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-brand {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .product-name {
+      font-size: 0.92rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+      flex: 1;
+      line-height: 1.35;
+    }
+
+    .product-price {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .price-old {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .price-new {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .add-btn {
+      width: 100%;
+      padding: 10px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .add-btn:hover {
+      background: var(--gold);
+      color: #0f0f10;
+      border-color: var(--gold);
+    }
+
+    /* FEATURES */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .feature {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 16px;
+      text-align: center;
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 12px;
+      background: rgba(201,162,39,0.12);
+      color: var(--gold);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feature h3 {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .feature p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-grid h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.5rem;
+      margin-bottom: 14px;
+    }
+
+    .about-grid p {
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .about-list {
+      margin-top: 16px;
+    }
+
+    .about-list li {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .about-list i { color: var(--gold); margin-top: 3px; }
+
+    .about-img {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 4/3;
+    }
+
+    .about-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 36px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(201,162,39,0.12);
+      color: var(--gold);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-item h4 { font-size: 0.9rem; margin-bottom: 2px; }
+    .contact-item p { font-size: 0.85rem; color: var(--muted); }
+
+    .form-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .form-group { margin-bottom: 14px; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .form-group textarea { min-height: 100px; resize: vertical; }
+
+    /* FOOTER */
+    .footer {
+      background: #161618;
+      border-top: 1px solid var(--border);
+      padding: 40px 0 20px;
+      margin-top: 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+
+    .footer-brand p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 10px;
+      max-width: 240px;
+    }
+
+    .footer h4 {
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    .footer a {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      transition: color 0.2s;
+    }
+
+    .footer a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* CART */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.25s;
+    }
+
+    .overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cart-panel {
+      position: fixed;
+      top: 0;
+      right: -360px;
+      width: 340px;
+      max-width: 100%;
+      height: 100vh;
+      background: var(--card);
+      border-left: 1px solid var(--border);
+      z-index: 210;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.3s;
+    }
+
+    .cart-panel.open { right: 0; }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-header h3 { font-size: 1rem; }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 18px;
+    }
+
+    .cart-empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 0;
+      font-size: 0.9rem;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item img {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #161618;
+    }
+
+    .cart-item-info { flex: 1; min-width: 0; }
+
+    .cart-item-info h4 {
+      font-size: 0.85rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cart-item-info p {
+      font-size: 0.8rem;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .cart-remove {
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 4px;
+    }
+
+    .cart-remove:hover { color: #c43c3c; }
+
+    .cart-footer {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .cart-total span:last-child { color: var(--gold); }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 300;
+      transform: translateY(80px);
+      opacity: 0;
+      transition: 0.3s;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast i { color: #3d9a5f; }
+
+    /* PAGE SECTIONS HIDDEN BY DEFAULT FOR SPA */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .categories { grid-template-columns: 1fr 1fr; }
+      .features { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .nav { display: none; }
+      .nav.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        padding: 16px 20px;
+        gap: 12px;
+      }
+      .menu-btn { display: block; }
+      .categories,
+      .features { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .btn-outline { margin-left: 0; margin-top: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="promo">Frete grátis acima de R$ 299 · Parcelamento em até 6x sem juros</div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo" onclick="showPage('home'); return false;">
+        <div class="logo-mark">M</div>
+        MINOTAURO <span>Outlet</span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#" class="active" data-page="home" onclick="showPage('home'); return false;">Início</a>
+        <a href="#" data-page="produtos" onclick="showPage('produtos'); return false;">Produtos</a>
+        <a href="#" data-page="tenis" onclick="showPage('tenis'); return false;">Tênis</a>
+        <a href="#" data-page="sobre" onclick="showPage('sobre'); return false;">Sobre</a>
+        <a href="#" data-page="contato" onclick="showPage('contato'); return false;">Contato</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="cart-btn" id="cartBtn" title="Carrinho">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== HOME ========== -->
+  <div class="page active" id="page-home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-label">Outlet Premium</div>
+          <h1>Roupas e <span>tênis</span> das melhores marcas com preços de outlet</h1>
+          <p>Nike, Adidas, Puma, Lacoste e mais. Peças originais selecionadas com descontos reais.</p>
+          <div>
+            <a href="#" class="btn btn-primary" onclick="showPage('produtos'); return false;">Ver produtos</a>
+            <a href="#" class="btn btn-outline" onclick="showPage('sobre'); return false;">Sobre a loja</a>
+          </div>
+        </div>
+        <div class="hero-img">
+          <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?w=700&h=525&fit=crop" alt="Tênis">
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Categorias</h2>
+        <p class="section-sub">Encontre o que você procura</p>
+        <div class="categories">
+          <div class="cat-card" onclick="showPage('produtos'); filterProducts('camisetas');">
+            <div class="cat-icon"><i class="fas fa-tshirt"></i></div>
+            <h3>Camisetas</h3>
+            <p>Dry Fit e casuais</p>
+          </div>
+          <div class="cat-card" onclick="showPage('produtos'); filterProducts('time');">
+            <div class="cat-icon"><i class="fas fa-futbol"></i></div>
+            <h3>Camisas de Time</h3>
+            <p>Oficiais e pré-jogo</p>
+          </div>
+          <div class="cat-card" onclick="showPage('tenis');">
+            <div class="cat-icon"><i class="fas fa-shoe-prints"></i></div>
+            <h3>Tênis</h3>
+            <p>Casual e performance</p>
+          </div>
+          <div class="cat-card" onclick="showPage('produtos'); filterProducts('blusas');">
+            <div class="cat-icon"><i class="fas fa-cloud"></i></div>
+            <h3>Blusas & Moletons</h3>
+            <p>Conforto e estilo</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <h2 class="section-title">Destaques</h2>
+        <p class="section-sub">Seleção de produtos em oferta</p>
+        <div class="products" id="homeProducts"></div>
+      </div>
+    </section>
+
+    <section class="section" style="border-top:1px solid var(--border);">
+      <div class="container">
+        <div class="features">
+          <div class="feature">
+            <div class="feature-icon"><i class="fas fa-certificate"></i></div>
+            <h3>100% Original</h3>
+            <p>Produtos autênticos das marcas</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon"><i class="fas fa-tags"></i></div>
+            <h3>Preços de Outlet</h3>
+            <p>Descontos reais</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon"><i class="fas fa-truck"></i></div>
+            <h3>Entrega Rápida</h3>
+            <p>Para todo o Brasil</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon"><i class="fas fa-undo"></i></div>
+            <h3>Troca Fácil</h3>
+            <p>Até 30 dias</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== PRODUTOS ========== -->
+  <div class="page" id="page-produtos">
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Produtos</h2>
+        <p class="section-sub">Todos os itens do outlet</p>
+        <div class="filters" id="filters">
+          <button class="filter-btn active" data-filter="todos">Todos</button>
+          <button class="filter-btn" data-filter="camisetas">Camisetas</button>
+          <button class="filter-btn" data-filter="time">Camisas de Time</button>
+          <button class="filter-btn" data-filter="polos">Polos</button>
+          <button class="filter-btn" data-filter="blusas">Blusas</button>
+          <button class="filter-btn" data-filter="calcas">Calças</button>
+          <button class="filter-btn" data-filter="tenis">Tênis</button>
+          <button class="filter-btn" data-filter="acessorios">Acessórios</button>
+        </div>
+        <div class="products" id="allProducts"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== TENIS ========== -->
+  <div class="page" id="page-tenis">
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Tênis</h2>
+        <p class="section-sub">Nike, Adidas, Puma, Vans e mais</p>
+        <div class="products" id="tenisProducts"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== SOBRE ========== -->
+  <div class="page" id="page-sobre">
+    <section class="section">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <h2>O labirinto das melhores ofertas</h2>
+            <p>O Minotauro Outlet nasceu da ideia de oferecer roupas e calçados das grandes marcas com preços justos.</p>
+            <p>Selecionamos peças originais de Nike, Adidas, Puma, Lacoste e outras, com foco em qualidade e custo-benefício.</p>
+            <ul class="about-list">
+              <li><i class="fas fa-check"></i> Produtos 100% originais</li>
+              <li><i class="fas fa-check"></i> Seleção cuidadosa de outlet</li>
+              <li><i class="fas fa-check"></i> Atendimento simples e direto</li>
+              <li><i class="fas fa-check"></i> Trocas em até 30 dias</li>
+            </ul>
+          </div>
+          <div class="about-img">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=700&h=525&fit=crop" alt="Loja">
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== CONTATO ========== -->
+  <div class="page" id="page-contato">
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Contato</h2>
+        <p class="section-sub">Fale conosco</p>
+        <div class="contact-grid">
+          <div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div>
+                <h4>Endereço</h4>
+                <p>Av. do Labirinto, 777<br>Centro — São Paulo, SP</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+              <div>
+                <h4>WhatsApp</h4>
+                <p>(11) 99999-7777</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+              <div>
+                <h4>E-mail</h4>
+                <p>contato@minotaurooutlet.com.br</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-clock"></i></div>
+              <div>
+                <h4>Horário</h4>
+                <p>Seg a Sáb: 9h – 20h</p>
+              </div>
+            </div>
+          </div>
+          <div class="form-box">
+            <form onsubmit="enviarForm(event)">
+              <div class="form-group">
+                <label>Nome</label>
+                <input type="text" required placeholder="Seu nome">
+              </div>
+              <div class="form-group">
+                <label>E-mail</label>
+                <input type="email" required placeholder="seu@email.com">
+              </div>
+              <div class="form-group">
+                <label>Mensagem</label>
+                <textarea required placeholder="Como podemos ajudar?"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Enviar mensagem</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo" onclick="showPage('home'); return false;">
+            <div class="logo-mark">M</div>
+            MINOTAURO <span>Outlet</span>
+          </a>
+          <p>Outlet de roupas e calçados. Qualidade premium com preços justos.</p>
+        </div>
+        <div>
+          <h4>Navegação</h4>
+          <a href="#" onclick="showPage('home'); return false;">Início</a>
+          <a href="#" onclick="showPage('produtos'); return false;">Produtos</a>
+          <a href="#" onclick="showPage('tenis'); return false;">Tênis</a>
+          <a href="#" onclick="showPage('sobre'); return false;">Sobre</a>
+          <a href="#" onclick="showPage('contato'); return false;">Contato</a>
+        </div>
+        <div>
+          <h4>Categorias</h4>
+          <a href="#" onclick="showPage('produtos'); filterProducts('camisetas'); return false;">Camisetas</a>
+          <a href="#" onclick="showPage('tenis'); return false;">Tênis</a>
+          <a href="#" onclick="showPage('produtos'); filterProducts('blusas'); return false;">Blusas</a>
+          <a href="#" onclick="showPage('produtos'); filterProducts('acessorios'); return false;">Acessórios</a>
+        </div>
+        <div>
+          <h4>Contato</h4>
+          <a href="mailto:contato@minotaurooutlet.com.br">contato@minotaurooutlet.com.br</a>
+          <a href="tel:+5511999997777">(11) 99999-7777</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Minotauro Outlet — Trabalho escolar (8º ano)
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h3>Carrinho</h3>
+      <button class="cart-btn" id="closeCart"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="cart-empty">Seu carrinho está vazio</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">R$ 0,00</span>
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="checkout()">Finalizar (simulação)</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toastMsg">Produto adicionado</span>
+  </div>
+
+  <script>
+    const products = [
+      { id:1, name:"Camiseta Dry Fit Básica", brand:"Puma", cat:"camisetas", old:199.99, price:139.99, img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=400&fit=crop", badge:"Outlet" },
+      { id:2, name:"Camiseta Dri-FIT Legend", brand:"Nike", cat:"camisetas", old:100, price:69.99, img:"https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=400&h=400&fit=crop", badge:"Oferta" },
+      { id:3, name:"Camiseta AeroReady", brand:"Adidas", cat:"camisetas", old:259.99, price:239.99, img:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400&h=400&fit=crop", badge:null },
+      { id:4, name:"Kit 3 Camisetas Dry Fit", brand:"Variadas", cat:"camisetas", old:289, price:259.99, img:"https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=400&h=400&fit=crop", badge:"Kit" },
+      { id:5, name:"Camiseta Gráfica Casual", brand:"Calvin Klein", cat:"camisetas", old:145, price:115, img:"https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=400&h=400&fit=crop", badge:"Outlet" },
+      { id:6, name:"Camiseta Oversized Logo", brand:"Nike", cat:"camisetas", old:179.99, price:129.99, img:"https://images.unsplash.com/photo-1562157873-818bc0726f68?w=400&h=400&fit=crop", badge:null },
+      { id:7, name:"Camisa Time Temporada Passada", brand:"Nike/Adidas/Puma", cat:"time", old:219, price:170, img:"https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=400&h=400&fit=crop", badge:"Outlet" },
+      { id:8, name:"Camisa Time Temporada Atual", brand:"Nike/Adidas/Puma", cat:"time", old:250, price:210.99, img:"https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=400&h=400&fit=crop", badge:null },
+      { id:9, name:"Camisa Pré-Jogo", brand:"Puma/Adidas/Nike", cat:"time", old:200, price:189, img:"https://images.unsplash.com/photo-1551958219-acbc608c6377?w=400&h=400&fit=crop", badge:null },
+      { id:10, name:"Polo Algodão Casual", brand:"Lacoste", cat:"polos", old:189, price:150, img:"https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?w=400&h=400&fit=crop", badge:"Outlet" },
+      { id:11, name:"Polo Performance", brand:"Nike", cat:"polos", old:179.99, price:129.99, img:"https://images.unsplash.com/photo-1598033122183-b8101a0d6e3b?w=400&h=400&fit=crop", badge:null },
+      { id:12, name:"Moletom Capuz Essentials", brand:"Nike", cat:"blusas", old:349.99, price:249.99, img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&h=400&fit=crop", badge:"Outlet" },
+      { id:13, name:"Blusa Trefoil", brand:"Adidas", cat:"blusas", old:299.99, price:219.99, img:"https://images.unsplash.com/photo-1578587018452-892b113db3a5?w=400&h=400&fit=crop", badge:null },
+      { id:14, name:"Moletom Logo", brand:"Puma", cat:"blusas", old:279.99, price:199.99, img:"https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=400&h=400&fit=crop", badge:"Outlet" },
+      { id:15, name:"Jaqueta Windbreaker", brand:"Adidas", cat:"blusas", old:399.99, price:289.99, img:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&h=400&fit=crop", badge:null },
+      { id:16, name:"Bermuda Sport", brand:"Nike", cat:"calcas", old:100, price:85, img:"https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=400&h=400&fit=crop", badge:"Outlet" },
+      { id:17, name:"Calça Moletom", brand:"Puma", cat:"calcas", old:149.99, price:99.99, img:"https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=400&h=400&fit=crop", badge:"Oferta" },
+      { id:18, name:"Shorts Corrida", brand:"Nike", cat:"calcas", old:129.99, price:89.99, img:"https://images.unsplash.com/photo-1562157873-818bc0726f68?w=400&h=400&fit=crop", badge:null },
+      { id:19, name:"Calça Jeans Slim", brand:"Levi's", cat:"calcas", old:249.99, price:179.99, img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=400&h=400&fit=crop", badge:"Outlet" },
+      { id:20, name:"Tênis Casual Clássico", brand:"Nike", cat:"tenis", old:250, price:180, img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop", badge:"Outlet" },
+      { id:21, name:"Tênis Running", brand:"Nike", cat:"tenis", old:499.99, price:349.99, img:"https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&h=400&fit=crop", badge:"Oferta" },
+      { id:22, name:"Tênis Skate Classic", brand:"Vans", cat:"tenis", old:299.99, price:219.99, img:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=400&h=400&fit=crop", badge:null },
+      { id:23, name:"Tênis Suede", brand:"Puma", cat:"tenis", old:349.99, price:259.99, img:"https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400&h=400&fit=crop", badge:"Outlet" },
+      { id:24, name:"Tênis Samba OG", brand:"Adidas", cat:"tenis", old:599.99, price:449.99, img:"https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=400&h=400&fit=crop", badge:null },
+      { id:25, name:"Tênis Air Force Style", brand:"Nike", cat:"tenis", old:699.99, price:499.99, img:"https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&h=400&fit=crop", badge:"Outlet" },
+      { id:26, name:"Tênis Ultraboost", brand:"Adidas", cat:"tenis", old:899.99, price:649.99, img:"https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=400&h=400&fit=crop", badge:"Oferta" },
+      { id:27, name:"Chinelo Slide", brand:"Adidas", cat:"tenis", old:149.99, price:99.99, img:"https://images.unsplash.com/photo-1603487742131-4160ec999306?w=400&h=400&fit=crop", badge:"Outlet" },
+      { id:28, name:"Tênis Court Vision", brand:"Nike", cat:"tenis", old:399.99, price:289.99, img:"https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=400&h=400&fit=crop", badge:null },
+      { id:29, name:"Tênis Dunk Style", brand:"Nike", cat:"tenis", old:649.99, price:479.99, img:"https://images.unsplash.com/photo-1552346154-21d32810aba3?w=400&h=400&fit=crop", badge:"Outlet" },
+      { id:30, name:"Tênis Stan Smith", brand:"Adidas", cat:"tenis", old:499.99, price:369.99, img:"https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&h=400&fit=crop", badge:null },
+      { id:31, name:"Boné Ajustável", brand:"Nike", cat:"acessorios", old:180, price:135, img:"https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=400&h=400&fit=crop", badge:"Outlet" },
+      { id:32, name:"Meias Pack 3", brand:"Nike", cat:"acessorios", old:89.99, price:59.99, img:"https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?w=400&h=400&fit=crop", badge:"Kit" },
+      { id:33, name:"Mochila 25L", brand:"Adidas", cat:"acessorios", old:249.99, price:179.99, img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=400&fit=crop", badge:null },
+      { id:34, name:"Cinto Casual", brand:"Tommy", cat:"acessorios", old:199.99, price:129.99, img:"https://images.unsplash.com/photo-1624222247344-550fb60583fd?w=400&h=400&fit=crop", badge:"Outlet" }
+    ];
+
+    let cart = [];
+    let currentFilter = 'todos';
+
+    function formatPrice(v) {
+      return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function renderList(list, containerId) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      if (list.length === 0) {
+        el.innerHTML = '<p class="cart-empty" style="grid-column:1/-1;">Nenhum produto encontrado.</p>';
+        return;
+      }
+      el.innerHTML = list.map(p => `
+        <article class="product">
+          <div class="product-img">
+            <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/400x400/1a1a1d/c9a227?text=${encodeURIComponent(p.brand)}'">
+            ${p.badge ? `<span class="badge">${p.badge}</span>` : ''}
+          </div>
+          <div class="product-body">
+            <div class="product-brand">${p.brand}</div>
+            <h3 class="product-name">${p.name}</h3>
+            <div class="product-price">
+              <span class="price-old">${formatPrice(p.old)}</span>
+              <span class="price-new">${formatPrice(p.price)}</span>
+            </div>
+            <button class="add-btn" onclick="addToCart(${p.id})">
+              <i class="fas fa-shopping-bag"></i> Adicionar
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterProducts(cat) {
+      currentFilter = cat || 'todos';
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.filter === currentFilter);
+      });
+      const list = currentFilter === 'todos' ? products : products.filter(p => p.cat === currentFilter);
+      renderList(list, 'allProducts');
+    }
+
+    function showPage(name) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const page = document.getElementById('page-' + name);
+      if (page) page.classList.add('active');
+
+      document.querySelectorAll('.nav a').forEach(a => {
+        a.classList.toggle('active', a.dataset.page === name);
+      });
+
+      document.getElementById('nav').classList.remove('open');
+      window.scrollTo(0, 0);
+
+      if (name === 'produtos') filterProducts(currentFilter);
+      if (name === 'tenis') renderList(products.filter(p => p.cat === 'tenis'), 'tenisProducts');
+    }
+
+    function addToCart(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      const existing = cart.find(x => x.id === id);
+      if (existing) existing.qty++;
+      else cart.push({ ...p, qty: 1 });
+      updateCart();
+      showToast(p.name + ' adicionado!');
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(x => x.id !== id);
+      updateCart();
+    }
+
+    function updateCart() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cartCount').textContent = count;
+
+      const box = document.getElementById('cartItems');
+      if (cart.length === 0) {
+        box.innerHTML = '<p class="cart-empty">Seu carrinho está vazio</p>';
+      } else {
+        box.innerHTML = cart.map(i => `
+          <div class="cart-item">
+            <img src="${i.img}" alt="${i.name}" onerror="this.src='https://placehold.co/56x56/1a1a1d/c9a227?text=Img'">
+            <div class="cart-item-info">
+              <h4>${i.name}</h4>
+              <p>${formatPrice(i.price)} × ${i.qty}</p>
+            </div>
+            <button class="cart-remove" onclick="removeFromCart(${i.id})"><i class="fas fa-trash-alt"></i></button>
+          </div>
+        `).join('');
+      }
+
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('cartTotal').textContent = formatPrice(total);
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        showToast('Adicione produtos primeiro');
+        return;
+      }
+      showToast('Pedido simulado (trabalho escolar)!');
+      cart = [];
+      updateCart();
+      closeCart();
+    }
+
+    function showToast(msg) {
+      document.getElementById('toastMsg').textContent = msg;
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function openCart() {
+      document.getElementById('cartPanel').classList.add('open');
+      document.getElementById('overlay').classList.add('open');
+    }
+
+    function closeCart() {
+      document.getElementById('cartPanel').classList.remove('open');
+      document.getElementById('overlay').classList.remove('open');
+    }
+
+    function enviarForm(e) {
+      e.preventDefault();
+      showToast('Mensagem enviada (simulação)!');
+      e.target.reset();
+    }
+
+    // Init
+    document.getElementById('cartBtn').addEventListener('click', openCart);
+    document.getElementById('closeCart').addEventListener('click', closeCart);
+    document.getElementById('overlay').addEventListener('click', closeCart);
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('nav').classList.toggle('open');
+    });
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => filterProducts(btn.dataset.filter));
+    });
+
+    // Render home products
+    renderList(products.slice(0, 8), 'homeProducts');
+    filterProducts('todos');
+  </script>
+</body>
+</html>
